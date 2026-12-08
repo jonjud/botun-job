@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dkdiu70xi0dw8"]
+
+[ext_resource type="Texture2D" uid="uid://bmighjvml2f1t" path="res://assets/sprites/ranged/corn_bullet.png" id="1_ga2ai"]
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_tvut0"]
+[ext_resource type="Texture2D" uid="uid://op4dy1cp3b87" path="res://assets/sprites/ranged/corn_cannon.png" id="3_vn0gc"]
+
+[resource]
+script = ExtResource("1_tvut0")
+weapon_sprite = ExtResource("3_vn0gc")
+weapon_name = "Corn Canon"
+weapon_desc = "It's smg made from corn tho"
+weapon_area_of_effect = 10
+bullets_sprite = ExtResource("1_ga2ai")
+fire_rate = 6.0
+bullet_life_time = 1.3
+metadata/_custom_type_script = "uid://b003xq2blulfs"

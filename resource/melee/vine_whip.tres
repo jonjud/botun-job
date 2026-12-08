@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bixbkoddn314t"]
+
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_4s1xy"]
+[ext_resource type="Texture2D" uid="uid://dft0ae7guau5g" path="res://assets/sprites/melee/whip_fx.png" id="1_pmgve"]
+[ext_resource type="Texture2D" uid="uid://bnhl3xt28ovad" path="res://assets/sprites/melee/vine_whip.png" id="2_dgboh"]
+
+[resource]
+script = ExtResource("1_4s1xy")
+kind = 1
+weapon_sprite = ExtResource("2_dgboh")
+weapon_name = "Vine Whip"
+fire_rate = 1.8
+anim_prefix = "hit_"
+melee_range = 72.0
+melee_width = 4.0
+melee_fx = ExtResource("1_pmgve")
+metadata/_custom_type_script = "uid://b003xq2blulfs"

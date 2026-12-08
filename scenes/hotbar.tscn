@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dsa2riaskr2ic"]
+
+[ext_resource type="Script" uid="uid://b04lmjhyu0qt" path="res://scripts/hotbar.gd" id="1_yj1xu"]
+[ext_resource type="PackedScene" uid="uid://b70ff0bwgldv7" path="res://scenes/slot.tscn" id="2_4qkdb"]
+
+[node name="Hotbar" type="HBoxContainer" unique_id=492328486]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("1_yj1xu")
+
+[node name="Slot0" parent="." unique_id=1360267377 instance=ExtResource("2_4qkdb")]
+layout_mode = 2
+
+[node name="Slot1" parent="." unique_id=639032374 instance=ExtResource("2_4qkdb")]
+layout_mode = 2

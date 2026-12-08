@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cagrqtaplm7lp"]
+
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_7cay4"]
+[ext_resource type="Texture2D" uid="uid://cjbabahv8utnp" path="res://assets/sprites/melee/slash_fx.png" id="1_lxa6d"]
+[ext_resource type="Texture2D" uid="uid://hpv0fr168k6x" path="res://assets/sprites/melee/machete.png" id="2_68ibf"]
+
+[resource]
+script = ExtResource("1_7cay4")
+kind = 1
+weapon_sprite = ExtResource("2_68ibf")
+weapon_name = "Machete"
+fire_rate = 2.0
+anim_prefix = "hit_"
+melee_range = 36.0
+melee_width = 24.0
+melee_fx = ExtResource("1_lxa6d")
+metadata/_custom_type_script = "uid://b003xq2blulfs"

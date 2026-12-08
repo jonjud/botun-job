@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bey68f2s5k8sh"]
+
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_efcr3"]
+[ext_resource type="Texture2D" uid="uid://c40nwh4uh4vlu" path="res://assets/sprites/ranged/pea_bullet.png" id="1_elp0t"]
+[ext_resource type="Texture2D" uid="uid://bct5v5tgnr7hk" path="res://assets/sprites/ranged/pea_shooter.png" id="2_et5bf"]
+
+[resource]
+script = ExtResource("1_efcr3")
+weapon_sprite = ExtResource("2_et5bf")
+weapon_name = "Pea Shooter"
+weapon_desc = "shootapea"
+bullets_sprite = ExtResource("1_elp0t")
+fire_rate = 4.0
+bullet_life_time = 1.2
+metadata/_custom_type_script = "uid://b003xq2blulfs"

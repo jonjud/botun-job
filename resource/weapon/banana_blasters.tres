@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ck038qfaasagx"]
+
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_2bjhc"]
+[ext_resource type="Texture2D" uid="uid://c2u6mw2a3fqug" path="res://assets/sprites/ranged/banana_bullet.png" id="1_lj61u"]
+[ext_resource type="Texture2D" uid="uid://d0u05jq0mgn7g" path="res://assets/sprites/ranged/banana-blaster.png" id="3_w11ro"]
+
+[resource]
+script = ExtResource("1_2bjhc")
+weapon_sprite = ExtResource("3_w11ro")
+weapon_name = "Banana_Blasters"
+weapon_desc = "It's a banana that cna shoot."
+weapon_area_of_effect = 1
+bullets_sprite = ExtResource("1_lj61u")
+fire_rate = 2.5
+bullet_life_time = 1.5
+metadata/_custom_type_script = "uid://b003xq2blulfs"

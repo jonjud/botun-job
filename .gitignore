@@ -1,0 +1,33 @@
+# Godot generated files
+.godot/
+.import/
+*.translation
+
+# Local EOS credentials and developer-only configuration
+**/eos_credentials.cfg
+**/eos_credentials.local.cfg
+**/eos_credentials.gd
+
+# Native EOSG plugin binaries are installed locally from the pinned release.
+game/addons/epic-online-services-godot/bin/
+
+# Local logs and temporary files
+*.log
+*.tmp
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.local.cfg
+*.secret
+/secrets/
+
+# Godot user-specific export settings
+/game/export.cfg
+
+# Local editor state and operating-system metadata
+*.swp
+*.bak
+.DS_Store
+Thumbs.db

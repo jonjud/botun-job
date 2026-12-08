@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ccnpeea5ftana"]
+
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_nwf38"]
+[ext_resource type="Texture2D" uid="uid://cebbuje3xr3c5" path="res://assets/sprites/ranged/seed_bullet.png" id="1_ug3eu"]
+[ext_resource type="Texture2D" uid="uid://cwrma4cxs7ypl" path="res://assets/sprites/ranged/venus_sniper.png" id="2_rhvyd"]
+
+[resource]
+script = ExtResource("1_nwf38")
+weapon_sprite = ExtResource("2_rhvyd")
+weapon_name = "Venus Sniper"
+weapon_desc = "A Penetrative Sniper hehe"
+bullets_sprite = ExtResource("1_ug3eu")
+bullet_life_time = 2.5
+is_penetrative = true
+metadata/_custom_type_script = "uid://b003xq2blulfs"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cljljmjky6grs"]
+
+[ext_resource type="Texture2D" uid="uid://cjbabahv8utnp" path="res://assets/sprites/melee/slash_fx.png" id="1_f002n"]
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_saxqc"]
+[ext_resource type="Texture2D" uid="uid://cwg0jsxvhfhw8" path="res://assets/sprites/melee/shovel.png" id="2_qmh8e"]
+
+[resource]
+script = ExtResource("1_saxqc")
+kind = 1
+weapon_sprite = ExtResource("2_qmh8e")
+weapon_name = "Shovel"
+fire_rate = 1.2
+anim_prefix = "hit_"
+melee_range = 52.0
+melee_width = 16.0
+melee_fx = ExtResource("1_f002n")
+metadata/_custom_type_script = "uid://b003xq2blulfs"

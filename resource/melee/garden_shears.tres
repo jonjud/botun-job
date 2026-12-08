@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://d0qke5xjmd2f3"]
+
+[ext_resource type="Texture2D" uid="uid://cjbabahv8utnp" path="res://assets/sprites/melee/slash_fx.png" id="1_dbjtq"]
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_ura1s"]
+[ext_resource type="Texture2D" uid="uid://c0wc7a5h802j7" path="res://assets/sprites/melee/garden_shears.png" id="2_dbjtq"]
+
+[resource]
+script = ExtResource("1_ura1s")
+kind = 1
+weapon_sprite = ExtResource("2_dbjtq")
+weapon_name = "Garden Shears"
+fire_rate = 3.0
+anim_prefix = "hit_"
+melee_range = 21.0
+melee_width = 12.0
+melee_fx = ExtResource("1_dbjtq")
+metadata/_custom_type_script = "uid://b003xq2blulfs"

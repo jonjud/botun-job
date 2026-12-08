@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://qk436ynirwjt"]
+
+[ext_resource type="Texture2D" uid="uid://svhbfxhxsrlq" path="res://assets/sprites/ranged/thorn_bullet.png" id="1_0sdt0"]
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_pxsdl"]
+[ext_resource type="Texture2D" uid="uid://bv5oslayhmsn8" path="res://assets/sprites/ranged/cactus_shotgun.png" id="3_qbjl5"]
+
+[resource]
+script = ExtResource("1_pxsdl")
+weapon_sprite = ExtResource("3_qbjl5")
+weapon_name = "Cactus Shotgun"
+weapon_desc = "It's a shotgun made by Cactuss"
+weapon_area_of_effect = 6
+bullets_sprite = ExtResource("1_0sdt0")
+bullet_life_time = 0.45
+pellets = 6
+spread_degrees = 30.0
+melee_fx = ExtResource("1_0sdt0")
+metadata/_custom_type_script = "uid://b003xq2blulfs"

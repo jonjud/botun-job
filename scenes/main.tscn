@@ -1,0 +1,93 @@
+[gd_scene format=4 uid="uid://fnmppsgoc14j"]
+
+[ext_resource type="Script" uid="uid://c7sv3d3ip2hu0" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://nitkerlfcn12" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://dsa2riaskr2ic" path="res://scenes/hotbar.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cpl500chmytrh" path="res://scenes/enemy.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bqgg0wuv748fl" path="res://assets/tiles/mouse80s_tileset.png" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://deniwt3de7ysl" path="res://scenes/dummy.tscn" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="7_o6xl0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
+texture = ExtResource("5_tbgi4")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_htemk"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 7
+sources/0 = SubResource("TileSetAtlasSource_tefeu")
+
+[node name="main" type="Node2D" unique_id=1208858349]
+script = ExtResource("1_0wfyh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1981886588]
+
+[node name="player" parent="." unique_id=644118895 instance=ExtResource("1_o5qli")]
+position = Vector2(293, 185)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1535428472]
+
+[node name="Hotbar" parent="CanvasLayer" unique_id=492328486 instance=ExtResource("3_sugp2")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -54.0
+offset_top = -76.0
+offset_right = 54.0
+offset_bottom = -28.0
+
+[node name="enemy" parent="." unique_id=779800439 instance=ExtResource("4_jyhfs")]
+position = Vector2(202, 55)
+
+[node name="enemy2" parent="." unique_id=1144470654 instance=ExtResource("4_jyhfs")]
+position = Vector2(266, 64)
+
+[node name="Wall" type="TileMapLayer" parent="." unique_id=720683473]
+tile_map_data = PackedByteArray("AAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_htemk")
+
+[node name="enemy3" parent="." unique_id=86396378 instance=ExtResource("6_tefeu")]
+position = Vector2(343, 215)
+can_attack = false
+armory = Array[ExtResource("7_o6xl0")]([])
+
+[node name="enemy4" parent="." unique_id=449078626 instance=ExtResource("4_jyhfs")]
+position = Vector2(311, 70)
+
+[node name="enemy5" parent="." unique_id=1298489179 instance=ExtResource("4_jyhfs")]
+position = Vector2(363, 68)

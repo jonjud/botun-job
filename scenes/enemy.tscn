@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cpl500chmytrh"]
+
+[ext_resource type="Script" uid="uid://u56gxxtk2j4x" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="PackedScene" uid="uid://c4q1pkjv2a40p" path="res://scenes/bullet.tscn" id="2_md0e3"]
+[ext_resource type="Texture2D" uid="uid://c2u6mw2a3fqug" path="res://assets/sprites/ranged/banana_bullet.png" id="3_4ra3w"]
+[ext_resource type="Material" uid="uid://c1md7vgaxefck" path="res://assets/anims/materials/outliner.tres" id="4_c4w8v"]
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="4_md484"]
+[ext_resource type="Resource" uid="uid://ck038qfaasagx" path="res://resource/weapon/banana_blasters.tres" id="5_ipns3"]
+[ext_resource type="SpriteFrames" uid="uid://bw2q24yb8qufd" path="res://assets/anims/ball_frames.tres" id="5_xwavj"]
+[ext_resource type="Resource" uid="uid://bixbkoddn314t" path="res://resource/melee/vine_whip.tres" id="6_8qclf"]
+[ext_resource type="Resource" uid="uid://qk436ynirwjt" path="res://resource/weapon/cactus_shotgun.tres" id="6_shcg2"]
+[ext_resource type="Resource" uid="uid://dkdiu70xi0dw8" path="res://resource/weapon/corn_canon.tres" id="7_ile5s"]
+[ext_resource type="Resource" uid="uid://cqfhgp7p450s7" path="res://resource/weapon/durian_launcher.tres" id="8_1x4g4"]
+[ext_resource type="Resource" uid="uid://bey68f2s5k8sh" path="res://resource/weapon/pea_shooter.tres" id="9_2pwtc"]
+[ext_resource type="Resource" uid="uid://ccnpeea5ftana" path="res://resource/weapon/venus_sniper.tres" id="10_rogs8"]
+[ext_resource type="Resource" uid="uid://d0qke5xjmd2f3" path="res://resource/melee/garden_shears.tres" id="12_wrm80"]
+[ext_resource type="Resource" uid="uid://cagrqtaplm7lp" path="res://resource/melee/machete.tres" id="13_6awcb"]
+[ext_resource type="Resource" uid="uid://7w32qfr3e7js" path="res://resource/melee/rake.tres" id="14_wjec0"]
+[ext_resource type="Resource" uid="uid://cljljmjky6grs" path="res://resource/melee/shovel.tres" id="15_i4rgx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
+size = Vector2(32, 32)
+
+[node name="enemy" type="CharacterBody2D" unique_id=779800439]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_7p1mj")
+bullet_scene = ExtResource("2_md0e3")
+bullet_texture = ExtResource("3_4ra3w")
+armory = Array[ExtResource("4_md484")]([ExtResource("5_ipns3"), ExtResource("6_shcg2"), ExtResource("7_ile5s"), ExtResource("8_1x4g4"), ExtResource("9_2pwtc"), ExtResource("10_rogs8"), ExtResource("6_8qclf"), ExtResource("12_wrm80"), ExtResource("13_6awcb"), ExtResource("14_wjec0"), ExtResource("15_i4rgx")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=579986937]
+shape = SubResource("RectangleShape2D_htemk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=390811827]
+material = ExtResource("4_c4w8v")
+sprite_frames = ExtResource("5_xwavj")
+animation = &"fire_down"

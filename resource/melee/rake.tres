@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://7w32qfr3e7js"]
+
+[ext_resource type="Texture2D" uid="uid://cjbabahv8utnp" path="res://assets/sprites/melee/slash_fx.png" id="1_72st5"]
+[ext_resource type="Script" uid="uid://b003xq2blulfs" path="res://data/weapon_data.gd" id="1_yunum"]
+[ext_resource type="Texture2D" uid="uid://b03heikk3tk1a" path="res://assets/sprites/melee/rake.png" id="2_v0mm1"]
+
+[resource]
+script = ExtResource("1_yunum")
+kind = 1
+weapon_sprite = ExtResource("2_v0mm1")
+weapon_name = "Rake"
+fire_rate = 1.4
+anim_prefix = "hit_"
+melee_range = 40.0
+melee_width = 36.0
+melee_fx = ExtResource("1_72st5")
+metadata/_custom_type_script = "uid://b003xq2blulfs"
