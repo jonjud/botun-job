@@ -125,7 +125,6 @@ func die() -> void:
 	queue_free()
 
 
-# เลือดกระเด็นออกจากศัตรูที่อยู่ใกล้สุด (ไม่ต้องแก้ฝั่ง enemy)
 func _hit_dir() -> Vector2:
 	var best : Node2D = null
 	var best_d : float = 120.0 * 120.0
@@ -143,6 +142,7 @@ func _hit_dir() -> Vector2:
 
 
 # ศพผู้เล่นนอนค้างพื้น
+#for old version , now not using
 func _spawn_corpse(dir: Vector2) -> void:
 	var tex : Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	if tex == null:
@@ -213,7 +213,7 @@ func _try_reload(w : Weapon) -> void:
 		Fx.sfx(self, reload_sfx, global_position, 0.05)
 
 
-# ---------------------------------------------------------------- RANGED
+#  RANGED
 
 func fire(w : Weapon) -> void:
 	var base : Vector2 = (get_global_mouse_position() - global_position).normalized()
@@ -234,7 +234,7 @@ func _gun_juice(w : Weapon, dir : Vector2) -> void:
 	Fx.sfx(self, shoot_sfx, global_position)
 
 
-# ---------------------------------------------------------------- PICKUP
+#  PICKUP
 
 func pick_up(p : WeaponPickup) -> void:
 	var w : Weapon = p.weapon
@@ -260,9 +260,9 @@ func drop_weapon(w : Weapon, pos : Vector2) -> void:
 	get_tree().current_scene.add_child(d)
 
 
-# ---------------------------------------------------------------- MELEE
+# MELEE
 
-# Plays "<prefix><direction>", e.g. "fire_left" or "hit_up_right".
+# Plays "<prefix><direction>".
 func _play_attack_anim(w : Weapon) -> void:
 	var anim_name : String = w.data.anim_prefix + GameManager.DIRS[spare_idx_for_shooting]
 	if sprite.sprite_frames.has_animation(anim_name):
