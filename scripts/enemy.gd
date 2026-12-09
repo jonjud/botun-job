@@ -5,12 +5,14 @@ enum State { IDLE, ALERT, ATTACK, SEARCH }
 @export var bullet_scene : PackedScene
 @export var bullet_texture : Texture2D
 @export var sight_range : float = 400.0   # เห็นผู้เล่นในรัศมีนี้ (ถ้าไม่มีกำแพงบัง)
+@export var attack_range : float = 400.0 #px
 @export var reaction_time : float = 0.4   # เวลาก่อนเปลี่ยน ALERT -> ATTACK
 @export var can_attack : bool = true      # false = หุ่นซ้อม (dummy)
 @export var armory : Array[WeaponData]    # สุ่มอาวุธจากที่นี่
 @export var search_speed : float = 60.0
 @export var hunting_speed : float = 110.0
 @export var windup_needed : float = 0.4   # เวลาง้างอาวุธก่อนฟัน (telegraph)
+
 
 @export_group("Chase feel")
 @export var turn_speed : float = 6.0      # เลี้ยวได้กี่เรเดียน/วินาที (ยิ่งน้อยยิ่งเฉื่อย)
@@ -27,6 +29,7 @@ enum State { IDLE, ALERT, ATTACK, SEARCH }
 # z ของเลือด/ศพ: ต้องอยู่ใต้ตัวละคร แต่เหนือพื้น (ตั้ง TileMap พื้นให้ z_index = -10)
 @export var floor_fx_z : int = -1
 @export var gun_recoil : float = 70.0   # แรงถีบตัวถอยหลังตอนยิง
+#IDK if i gonna have the sound for ts
 @export var shoot_sfx : AudioStream
 @export var alert_sfx : AudioStream
 @export var swing_sfx : AudioStream
@@ -128,7 +131,8 @@ func _physics_process(delta: float) -> void:
 			elif weapon == null:
 				pass   # ไม่มีอาวุธ (Dummy): ยืนมองเฉยๆ
 			elif not weapon.is_melee():
-				if can_attack and weapon.can_fire():
+				var distance : float = global_position.distance_to(player.global_position)
+				if can_attack and distance <= attack_range and weapon.can_fire():
 					_shoot()
 				elif can_attack and not weapon.is_reloading() and weapon.ammo < weapon.data.ammo_per_firing and weapon.reserve > 0:
 					weapon.start_reload()
@@ -332,7 +336,7 @@ func _steer_toward(desired: Vector2, delta: float) -> Vector2:
 	return move_dir
 
 
-# ---------------------------------------------------------------- SIGHT / RANGED
+# SIGHT / RANGED
 
 func _can_see_player() -> bool:
 	if global_position.distance_to(player.global_position) > sight_range:
@@ -369,7 +373,7 @@ func _dir_index(v: Vector2) -> int:
 	return posmod(roundi(v.angle() / (TAU / 8.0)), 8)
 
 
-# ---------------------------------------------------------------- DAMAGE / DEATH
+#DAMAGE / DEATH
 
 func take_damage(_amount: int) -> void:
 	die()
@@ -430,7 +434,7 @@ func _become_corpse(from_dir: Vector2) -> void:
 	t.tween_property(sprite, "rotation", randf_range(-0.6, 0.6), 0.2)
 
 
-# ---------------------------------------------------------------- JUICE
+#JUICE
 
 # สั่นสะท้านตอนง้าง + ยืดตัวตอน lunge
 func _update_juice() -> void:

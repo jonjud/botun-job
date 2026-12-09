@@ -13,9 +13,6 @@ func _ready() -> void:
 	var player_node := get_tree().get_first_node_in_group("player") as Node2D
 	if player_node != null:
 		$Camera2D.global_position = player_node.global_position
-
-	var p : WeaponPickup = preload("res://scenes/weapon_pickup.tscn").instantiate()
-	add_child(p)
 	SignalBus.player_died.connect(_on_player_died)
 	enemies_left = get_tree().get_nodes_in_group("enemy").size()
 	SignalBus.enemy_died.connect(_on_enemy_died)

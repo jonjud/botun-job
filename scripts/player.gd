@@ -237,6 +237,8 @@ func _gun_juice(w : Weapon, dir : Vector2) -> void:
 #  PICKUP
 
 func pick_up(p : WeaponPickup) -> void:
+	if p.weapon == null:
+		return
 	var w : Weapon = p.weapon
 	var pos : Vector2 = p.global_position
 	p.queue_free()
