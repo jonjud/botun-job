@@ -105,12 +105,10 @@ func _physics_process(delta: float) -> void:
 		aim_dir = (player.global_position - global_position).normalized()
 		facing_idx = _dir_index(aim_dir)
 		last_known_pos = player.global_position
-	
 	_update_lunge(delta)
-	
 	match state:
 		State.IDLE:
-			if sees:
+			if sees and can_attack:
 				seen_time = 0.0
 				state = State.ALERT
 				_pop_icon("!", Color.RED)
@@ -139,7 +137,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				target_vel = _melee_logic(delta)
 		State.SEARCH:
-			if sees:
+			if sees and can_attack:
 				seen_time = 0.0
 				state = State.ALERT
 				_pop_icon("!", Color.RED)
