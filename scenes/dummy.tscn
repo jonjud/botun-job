@@ -3,3 +3,4 @@
 [ext_resource type="PackedScene" uid="uid://cpl500chmytrh" path="res://scenes/enemy.tscn" id="1_kre8v"]
 
 [node name="enemy" unique_id=779800439 instance=ExtResource("1_kre8v")]
+can_attack = false

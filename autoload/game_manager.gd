@@ -14,8 +14,12 @@ const DIRS = ["right", "down_right", "down", "down_left",
 
 var weapons : Array = []
 
+var carried_index : int = 0   # which slot was selected when the level ended
 var current_stage : int = 1
 var weapon_index : int = 0
+
+const FIRST_LEVEL : String = "res://scenes/levels/level_01.tscn"
+var carried : Array[WeaponData] = []# loadout carried into the next level
 
 func current_weapon() -> Weapon:
 	if weapons.is_empty():
@@ -29,6 +33,8 @@ func reset_all() -> void:
 		"money": 0,
 	}
 	weapons.clear()
+	carried.clear()
+	carried_index = 0
 	current_stage = 1
 
 func switch_weapon(index : int) -> void:
@@ -36,3 +42,9 @@ func switch_weapon(index : int) -> void:
 		return
 	weapon_index = index
 	weapons_changed.emit()
+
+func save_loadout() -> void:
+	carried.clear()
+	for w in weapons:
+		carried.append(w.data)
+	carried_index = weapon_index

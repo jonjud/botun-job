@@ -88,6 +88,8 @@ func _ready() -> void:
 	sprite_base_pos = sprite.position
 	_create_held_weapon()
 
+func set_target(p : Node2D) -> void:
+	player = p
 
 func _physics_process(delta: float) -> void:
 	if dead:
@@ -130,7 +132,8 @@ func _physics_process(delta: float) -> void:
 				pass   # ไม่มีอาวุธ (Dummy): ยืนมองเฉยๆ
 			elif not weapon.is_melee():
 				var distance : float = global_position.distance_to(player.global_position)
-				if can_attack and distance <= attack_range and weapon.can_fire():
+				var on_screen := _is_on_screen()
+				if can_attack and on_screen and distance <= attack_range and weapon.can_fire():
 					_shoot()
 				elif can_attack and not weapon.is_reloading() and weapon.ammo < weapon.data.ammo_per_firing and weapon.reserve > 0:
 					weapon.start_reload()
@@ -268,7 +271,7 @@ func _spawn_melee_fx(dir: Vector2) -> void:
 	t.tween_callback(fx.queue_free)
 
 
-# ---------------------------------------------------------------- HELD WEAPON
+# HELD WEAPON
 
 func _create_held_weapon() -> void:
 	if weapon == null or weapon.data.weapon_sprite == null:
@@ -295,7 +298,7 @@ func _update_held_weapon() -> void:
 	held.show_behind_parent = dir.y < -0.3    # หันขึ้น = อาวุธอยู่หลังตัว
 
 
-# ---------------------------------------------------------------- CHASE
+# CHASE
 
 # ดักหน้าผู้เล่นถ้าเขากำลังเคลื่อนที่
 func _chase_target() -> Vector2:
@@ -357,6 +360,21 @@ func _shoot() -> void:
 	_play_attack_anim()
 	_gun_juice(dir)
 
+func _is_on_screen() -> bool:
+	var camera := get_viewport().get_camera_2d()
+	if camera == null:
+		return true
+
+	var screen_rect := get_viewport().get_visible_rect()
+	var camera_pos := camera.get_screen_center_position()
+	var viewport_size := screen_rect.size * camera.zoom
+
+	var world_rect := Rect2(
+		camera_pos - viewport_size / 2.0,
+		viewport_size
+	)
+
+	return world_rect.has_point(global_position)
 
 # เหมือน _gun_juice ของ player แต่ไม่กระตุกกล้อง (กล้องเป็นของผู้เล่น)
 func _gun_juice(dir: Vector2) -> void:
